@@ -69,8 +69,12 @@ export interface DashboardSummaryResponse {
   predictions: Record<VehicleType, VehiclePredictionSummary>;
 }
 
+export type TrendGranularity = "minute" | "hour" | "day";
+
 export interface TrendPoint {
   timeLabel: string;
+  detailLabel?: string | null;
+  horizonMinutes?: number | null;
   capacity: number;
   actualOccupied: number | null;
   predictedOccupied: number | null;
@@ -79,8 +83,27 @@ export interface TrendPoint {
 
 export interface DashboardTrendsResponse {
   date: string;
+  granularity?: TrendGranularity;
   motor: TrendPoint[];
   mobil: TrendPoint[];
+}
+
+export interface ArrivalForecastResponse {
+  vehicleType: VehicleType;
+  dayLabel: string;
+  arrivalTimeLabel: string;
+  capacity: number;
+  predictedOccupied: number;
+  predictedAvailable: number;
+  predictedPct: number;
+  rangeMinOccupied: number;
+  rangeMaxOccupied: number;
+  rangeMinAvailable: number;
+  rangeMaxAvailable: number;
+  status: ParkingStatusKey;
+  basis: "realtime_ml" | "hybrid_calibrated" | "historical_pattern";
+  basisLabel: string;
+  advice: string;
 }
 
 export interface HeatmapCell {

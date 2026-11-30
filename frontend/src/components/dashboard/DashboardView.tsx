@@ -1,8 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useState } from "react";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useDashboardSummary, useDashboardTrends } from "@/lib/hooks";
+import type { TrendGranularity } from "@/lib/types";
 import { LiveStatusBanner } from "./LiveStatusBanner";
 import { OccupancyCard } from "./OccupancyCard";
 import { PredictionPanel } from "./PredictionPanel";
@@ -16,8 +18,9 @@ const TrendChart = dynamic(
 );
 
 export function DashboardView() {
+  const [granularity, setGranularity] = useState<TrendGranularity>("hour");
   const summaryQuery = useDashboardSummary();
-  const trendsQuery = useDashboardTrends();
+  const trendsQuery = useDashboardTrends(granularity);
 
   if (summaryQuery.isLoading && !summaryQuery.data) {
     return (
@@ -54,7 +57,11 @@ export function DashboardView() {
       <PredictionPanel predictions={summary.predictions} />
 
       {trendsQuery.data ? (
-        <TrendChart trends={trendsQuery.data} />
+        <TrendChart
+          trends={trendsQuery.data}
+          granularity={granularity}
+          onGranularityChange={setGranularity}
+        />
       ) : (
         <Skeleton className="h-72 w-full rounded-2xl" />
       )}

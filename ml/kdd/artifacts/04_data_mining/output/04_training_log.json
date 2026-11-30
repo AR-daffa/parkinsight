@@ -1,0 +1,209 @@
+{
+  "stage": "04_data_mining",
+  "input_files": [
+    "input/03_motor_train.csv",
+    "input/03_car_train.csv",
+    "input/03_feature_schema.json"
+  ],
+  "best_mode": {
+    "motor": "delta",
+    "car": "delta"
+  },
+  "drop_car_overflow_days_in_train": false,
+  "best_rf_params": {
+    "motor": {
+      "max_depth": null,
+      "max_features": "sqrt",
+      "min_samples_leaf": 3,
+      "n_estimators": 200
+    },
+    "car": {
+      "max_depth": 10,
+      "max_features": "sqrt",
+      "min_samples_leaf": 3,
+      "n_estimators": 100
+    }
+  },
+  "models": [
+    {
+      "file": "rf_motor_t10.joblib",
+      "model_type": "rf",
+      "kendaraan": "motor",
+      "horizon_min": 10,
+      "target_mode": "delta",
+      "train_rows": 27648,
+      "train_seconds": 1.39,
+      "size_kb": 28913.3
+    },
+    {
+      "file": "lr_motor_t10.joblib",
+      "model_type": "lr",
+      "kendaraan": "motor",
+      "horizon_min": 10,
+      "target_mode": "delta",
+      "train_rows": 27648,
+      "train_seconds": 0.06,
+      "size_kb": 0.8
+    },
+    {
+      "file": "xgb_motor_t10.joblib",
+      "model_type": "xgb",
+      "kendaraan": "motor",
+      "horizon_min": 10,
+      "target_mode": "delta",
+      "train_rows": 27648,
+      "train_seconds": 0.8,
+      "size_kb": 145.3
+    },
+    {
+      "file": "rf_motor_t15.joblib",
+      "model_type": "rf",
+      "kendaraan": "motor",
+      "horizon_min": 15,
+      "target_mode": "delta",
+      "train_rows": 27648,
+      "train_seconds": 1.36,
+      "size_kb": 29406.9
+    },
+    {
+      "file": "lr_motor_t15.joblib",
+      "model_type": "lr",
+      "kendaraan": "motor",
+      "horizon_min": 15,
+      "target_mode": "delta",
+      "train_rows": 27648,
+      "train_seconds": 0.04,
+      "size_kb": 0.8
+    },
+    {
+      "file": "xgb_motor_t15.joblib",
+      "model_type": "xgb",
+      "kendaraan": "motor",
+      "horizon_min": 15,
+      "target_mode": "delta",
+      "train_rows": 27648,
+      "train_seconds": 0.72,
+      "size_kb": 146.2
+    },
+    {
+      "file": "rf_motor_t30.joblib",
+      "model_type": "rf",
+      "kendaraan": "motor",
+      "horizon_min": 30,
+      "target_mode": "delta",
+      "train_rows": 27648,
+      "train_seconds": 1.42,
+      "size_kb": 30162.8
+    },
+    {
+      "file": "lr_motor_t30.joblib",
+      "model_type": "lr",
+      "kendaraan": "motor",
+      "horizon_min": 30,
+      "target_mode": "delta",
+      "train_rows": 27648,
+      "train_seconds": 0.04,
+      "size_kb": 0.8
+    },
+    {
+      "file": "xgb_motor_t30.joblib",
+      "model_type": "xgb",
+      "kendaraan": "motor",
+      "horizon_min": 30,
+      "target_mode": "delta",
+      "train_rows": 27648,
+      "train_seconds": 0.8,
+      "size_kb": 147.2
+    },
+    {
+      "file": "rf_car_t10.joblib",
+      "model_type": "rf",
+      "kendaraan": "car",
+      "horizon_min": 10,
+      "target_mode": "delta",
+      "train_rows": 27648,
+      "train_seconds": 0.27,
+      "size_kb": 662.7
+    },
+    {
+      "file": "lr_car_t10.joblib",
+      "model_type": "lr",
+      "kendaraan": "car",
+      "horizon_min": 10,
+      "target_mode": "delta",
+      "train_rows": 27648,
+      "train_seconds": 0.02,
+      "size_kb": 0.8
+    },
+    {
+      "file": "xgb_car_t10.joblib",
+      "model_type": "xgb",
+      "kendaraan": "car",
+      "horizon_min": 10,
+      "target_mode": "delta",
+      "train_rows": 27648,
+      "train_seconds": 0.5,
+      "size_kb": 138.8
+    },
+    {
+      "file": "rf_car_t15.joblib",
+      "model_type": "rf",
+      "kendaraan": "car",
+      "horizon_min": 15,
+      "target_mode": "delta",
+      "train_rows": 27648,
+      "train_seconds": 0.27,
+      "size_kb": 746.1
+    },
+    {
+      "file": "lr_car_t15.joblib",
+      "model_type": "lr",
+      "kendaraan": "car",
+      "horizon_min": 15,
+      "target_mode": "delta",
+      "train_rows": 27648,
+      "train_seconds": 0.02,
+      "size_kb": 0.8
+    },
+    {
+      "file": "xgb_car_t15.joblib",
+      "model_type": "xgb",
+      "kendaraan": "car",
+      "horizon_min": 15,
+      "target_mode": "delta",
+      "train_rows": 27648,
+      "train_seconds": 0.54,
+      "size_kb": 138.5
+    },
+    {
+      "file": "rf_car_t30.joblib",
+      "model_type": "rf",
+      "kendaraan": "car",
+      "horizon_min": 30,
+      "target_mode": "delta",
+      "train_rows": 27648,
+      "train_seconds": 0.31,
+      "size_kb": 881.6
+    },
+    {
+      "file": "lr_car_t30.joblib",
+      "model_type": "lr",
+      "kendaraan": "car",
+      "horizon_min": 30,
+      "target_mode": "delta",
+      "train_rows": 27648,
+      "train_seconds": 0.02,
+      "size_kb": 0.8
+    },
+    {
+      "file": "xgb_car_t30.joblib",
+      "model_type": "xgb",
+      "kendaraan": "car",
+      "horizon_min": 30,
+      "target_mode": "delta",
+      "train_rows": 27648,
+      "train_seconds": 0.55,
+      "size_kb": 139.3
+    }
+  ]
+}

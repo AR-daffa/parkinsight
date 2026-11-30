@@ -1,0 +1,7 @@
+kendaraan,total_transaksi,persen,status_seleksi
+MOTOR SHD1,398828,82.74,DIPILIH (Motor)
+MOBIL SHD1,32599,6.76,DIPILIH (Mobil)
+MOBIL,20786,4.31,DIPILIH (Mobil)
+MOTOR PEL,15898,3.3,DIPILIH (Motor)
+MOTOR,13205,2.74,DIPILIH (Motor)
+BOX,691,0.14,DIKECUALIKAN (tidak dimodelkan)

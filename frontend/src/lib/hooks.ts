@@ -8,6 +8,7 @@ import {
 } from "@tanstack/react-query";
 import {
   getAdminMonitoring,
+  getArrivalForecast,
   getDashboardSummary,
   getDashboardTrends,
   getParkingPatterns,
@@ -18,11 +19,18 @@ import {
   switchSimulationScenario,
 } from "./api";
 import { DASHBOARD_POLL_INTERVAL_MS } from "./constants";
-import type { SimulationScenario, VehicleType } from "./types";
+import type {
+  SimulationScenario,
+  TrendGranularity,
+  VehicleType,
+} from "./types";
 
 export const queryKeys = {
   summary: ["dashboard", "summary"] as const,
-  trends: ["dashboard", "trends"] as const,
+  trends: (granularity: TrendGranularity) =>
+    ["dashboard", "trends", granularity] as const,
+  forecast: (vehicleType: VehicleType, day: string, time: string) =>
+    ["dashboard", "forecast", vehicleType, day, time] as const,
   patterns: (vehicleType: VehicleType) => ["patterns", vehicleType] as const,
   adminMonitoring: ["admin", "monitoring"] as const,
   shiftReports: (vehicleType: VehicleType | "all") =>
@@ -42,11 +50,25 @@ export function useDashboardSummary() {
   });
 }
 
-export function useDashboardTrends() {
+export function useDashboardTrends(granularity: TrendGranularity = "hour") {
   return useQuery({
-    queryKey: queryKeys.trends,
-    queryFn: () => getDashboardTrends(),
+    queryKey: queryKeys.trends(granularity),
+    queryFn: () => getDashboardTrends(undefined, granularity),
     refetchInterval: DASHBOARD_POLL_INTERVAL_MS,
+    placeholderData: keepPreviousData,
+  });
+}
+
+export function useArrivalForecast(
+  vehicleType: VehicleType,
+  day: string,
+  time: string,
+  enabled = true,
+) {
+  return useQuery({
+    queryKey: queryKeys.forecast(vehicleType, day, time),
+    queryFn: () => getArrivalForecast(vehicleType, day, time),
+    enabled,
     placeholderData: keepPreviousData,
   });
 }

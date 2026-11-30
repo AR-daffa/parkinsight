@@ -97,8 +97,7 @@ export function PredictionPanel({ predictions }: PredictionPanelProps) {
                   </span>
                 </div>
                 <span className="text-xs text-slate-500">
-                  ~{formatNumberID(h.predictedOccupied)} terisi ({h.predictedPct}
-                  %)
+                  {Math.max(0, 100 - h.predictedPct)}% tersedia
                 </span>
               </div>
 

@@ -1,0 +1,41 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Python caches & virtualenv
+.venv/
+venv/
+**/__pycache__/
+**/*.py[cod]
+.ipynb_checkpoints/
+
+# Frontend, dataset & docs (tidak diperlukan untuk image backend)
+frontend/
+dataset/
+docs/
+.git/
+
+# Local SQLite database (dibuat otomatis saat container start)
+backend/data/*.db
+
+# File ML yang tidak dipakai untuk inferensi runtime
+ml/*.ipynb
+ml/*.py
+ml/output/
+ml/kdd/*.ipynb
+ml/kdd/artifacts/01_selection/
+ml/kdd/artifacts/02_preprocessing/input/
+ml/kdd/artifacts/02_preprocessing/output/*.png
+ml/kdd/artifacts/02_preprocessing/output/*.json
+ml/kdd/artifacts/02_preprocessing/output/02_cleaning_funnel.csv
+ml/kdd/artifacts/03_transformation/
+ml/kdd/artifacts/04_data_mining/input/
+ml/kdd/artifacts/04_data_mining/output/*.csv
+ml/kdd/artifacts/04_data_mining/output/*.json
+ml/kdd/artifacts/04_data_mining/output/*.png
+ml/kdd/artifacts/04_data_mining/output/04_models/lr_*.joblib
+ml/kdd/artifacts/04_data_mining/output/04_models/xgb_*.joblib
+ml/kdd/artifacts/05_evaluation/input/
+ml/kdd/artifacts/05_evaluation/output/*.csv
+ml/kdd/artifacts/05_evaluation/output/*.png

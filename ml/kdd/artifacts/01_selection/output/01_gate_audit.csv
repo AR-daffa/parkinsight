@@ -1,0 +1,16 @@
+pos_masuk,total_baris,motor_baris,mobil_baris,box_baris,pct_durasi_tepat_60m,median_durasi_menit,pct_masuk_pagi_06_09,rata2_tx_per_hari_aktif,keputusan_motor,keputusan_mobil
+PK1A KSR,16410,16410,0,0,77.82,60.0,19.0,90.5,DIKECUALIKAN (Pos Keluar / durasi sintetis 60m),DIKECUALIKAN (Pos Keluar / durasi sintetis 60m)
+PK1B MTR,713,713,0,0,100.0,60.0,4.8,5.6,DIKECUALIKAN (Pos Keluar / durasi sintetis 60m),DIKECUALIKAN (Pos Keluar / durasi sintetis 60m)
+PK1C MTR,2651,2651,0,0,100.0,60.0,1.4,19.4,DIKECUALIKAN (Pos Keluar / durasi sintetis 60m),DIKECUALIKAN (Pos Keluar / durasi sintetis 60m)
+PK1D MBL,2872,894,1708,270,100.0,60.0,10.7,16.2,DIKECUALIKAN (Pos Keluar / durasi sintetis 60m),DIKECUALIKAN (Pos Keluar / durasi sintetis 60m)
+PK2B KSR MTR,731,731,0,0,70.86,60.0,30.1,10.2,DIKECUALIKAN (Pos Keluar / durasi sintetis 60m),DIKECUALIKAN (Pos Keluar / durasi sintetis 60m)
+PK2C KSR MBL,3635,3300,335,0,85.38,60.0,20.6,22.5,DIKECUALIKAN (Pos Keluar / durasi sintetis 60m),DIKECUALIKAN (Pos Keluar / durasi sintetis 60m)
+PM1A MTR,9172,9110,62,0,0.01,171.0,18.8,67.3,DIPILIH,DIPILIH
+PM1B MTR,73434,73349,85,0,0.0,185.5,24.8,504.2,DIPILIH,DIPILIH
+PM1C MTR,160256,159690,563,3,0.0,203.2,43.2,1075.9,DIPILIH,DIPILIH
+PM1D MBL,80127,31629,48090,408,0.0,186.5,50.9,516.3,DIPILIH,DIKECUALIKAN (Anomali skala > 50 slot)
+PM1E REKTOR,1305,896,405,4,0.08,193.3,65.1,10.5,DIKECUALIKAN (Rektorat),DIPILIH
+PM2A MTR,5707,5706,1,0,0.0,340.9,91.5,107.5,DIPILIH,DIPILIH
+PM2B MTR,46676,46624,51,1,0.0,324.1,82.9,275.7,DIPILIH,DIPILIH
+PM2C MTR,56825,56749,76,0,0.0,305.8,76.1,363.5,DIPILIH,DIPILIH
+PM2D MBL,21493,19479,2009,5,0.0,343.1,81.1,138.3,DIPILIH,DIPILIH

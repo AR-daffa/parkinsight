@@ -5,7 +5,13 @@ import { STATUS_META } from "@/lib/constants";
 import type { VehicleOccupancySummary } from "@/lib/types";
 import { cn, formatNumberID } from "@/lib/utils";
 
-export function OccupancyCard({ data }: { data: VehicleOccupancySummary }) {
+export function OccupancyCard({
+  data,
+  showOccupiedDetail = false,
+}: {
+  data: VehicleOccupancySummary;
+  showOccupiedDetail?: boolean;
+}) {
   const isMotor = data.vehicleType === "motor";
   const statusMeta = STATUS_META[data.status];
 
@@ -47,7 +53,9 @@ export function OccupancyCard({ data }: { data: VehicleOccupancySummary }) {
           </span>
         </div>
         <span className="text-xs font-medium text-slate-600">
-          {formatNumberID(data.occupied)} terisi ({data.occupiedPct}%)
+          {showOccupiedDetail
+            ? `${formatNumberID(data.occupied)} terisi (${data.occupiedPct}%)`
+            : `${data.availablePct}% tersedia`}
         </span>
       </div>
 

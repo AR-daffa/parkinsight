@@ -1,0 +1,7 @@
+kendaraan,pendekatan,cv_mae,cv_rmse,cv_r2
+motor,persistence_baseline,22.8539,37.575,0.99643
+motor,rf_direct,9.7508,16.6951,0.99922
+motor,rf_delta,7.5551,12.4053,0.99953
+car,persistence_baseline,0.221,0.7562,0.9802
+car,rf_direct,0.3234,0.7613,0.97577
+car,rf_delta,0.2835,0.6703,0.9814

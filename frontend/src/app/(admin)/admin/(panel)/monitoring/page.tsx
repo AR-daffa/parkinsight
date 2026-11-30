@@ -1,7 +1,6 @@
 "use client";
 
 import { AnomalyTable } from "@/components/admin/AnomalyTable";
-import { SimulatorControl } from "@/components/admin/SimulatorControl";
 import { Card } from "@/components/ui/Card";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useAdminMonitoring } from "@/lib/hooks";
@@ -13,10 +12,10 @@ export default function AdminMonitoringPage() {
     <div className="space-y-5">
       <div>
         <h1 className="text-xl font-bold tracking-tight text-slate-900">
-          Monitoring Perangkat & Skenario
+          Monitoring Perangkat
         </h1>
         <p className="mt-0.5 text-xs text-slate-500">
-          Status gerbang sensor, pengaturan skenario data, dan log anomali.
+          Status node sensor gerbang, aliran event kendaraan, dan log anomali.
         </p>
       </div>
 
@@ -51,8 +50,6 @@ export default function AdminMonitoringPage() {
               </Card>
             ))}
           </div>
-
-          <SimulatorControl monitoring={query.data} />
 
           <AnomalyTable
             anomalies={query.data.anomalies}

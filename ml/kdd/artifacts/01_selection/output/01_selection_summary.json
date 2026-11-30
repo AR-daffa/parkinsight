@@ -1,0 +1,41 @@
+{
+  "stage": "01_data_selection",
+  "input_files": [
+    "input/data_trans_6_bulan_terakhir.xlsx"
+  ],
+  "raw_rows": 482007,
+  "raw_min_entry_time": "2026-05-01 00:04:43.000000150",
+  "raw_max_entry_time": "2026-10-28 20:32:00.000000185",
+  "excluded_vehicle_categories": [
+    "BOX"
+  ],
+  "exclude_pk_as_entry": true,
+  "excluded_motor_gates": [
+    "PM1E REKTOR"
+  ],
+  "excluded_car_gates": [
+    "PM1D MBL"
+  ],
+  "selected_motor_rows": 402336,
+  "selected_motor_gates": [
+    "PM1A MTR",
+    "PM1B MTR",
+    "PM1C MTR",
+    "PM1D MBL",
+    "PM2A MTR",
+    "PM2B MTR",
+    "PM2C MTR",
+    "PM2D MBL"
+  ],
+  "selected_car_rows": 3252,
+  "selected_car_gates": [
+    "PM1A MTR",
+    "PM1B MTR",
+    "PM1C MTR",
+    "PM1E REKTOR",
+    "PM2A MTR",
+    "PM2B MTR",
+    "PM2C MTR",
+    "PM2D MBL"
+  ]
+}

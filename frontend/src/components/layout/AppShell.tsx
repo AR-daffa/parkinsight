@@ -23,7 +23,10 @@ export function AppShell({
       />
 
       <div className="flex min-h-screen flex-col md:pl-64">
-        <TopHeader onOpenMobileMenu={() => setMobileMenuOpen(true)} />
+        <TopHeader
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          showArrivalPlanner={variant === "public"}
+        />
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-24 sm:px-6 md:pb-12">
           {children}
         </main>

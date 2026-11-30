@@ -1,0 +1,134 @@
+{
+  "model_version": "parkinsight-rf-kdd-v1.0",
+  "created_at_utc": "2026-11-27T02:45:48.662887+00:00",
+  "methodology": "KDD (Data Selection -> Preprocessing -> Transformation -> Data Mining -> Evaluation)",
+  "input_files": [
+    "input/03_motor_test.csv",
+    "input/03_car_test.csv",
+    "input/03_feature_schema.json",
+    "input/04_training_log.json",
+    "input/04_models/*.joblib"
+  ],
+  "target_formulation": {
+    "motor": "delta",
+    "car": "delta"
+  },
+  "capacities": {
+    "motor": 3000,
+    "car": 50
+  },
+  "horizons_minutes": [
+    10,
+    15,
+    30
+  ],
+  "feature_columns": {
+    "motor": [
+      "hour",
+      "minute",
+      "minute_of_day",
+      "day_of_week",
+      "is_weekday",
+      "motor_in",
+      "motor_out",
+      "motor_net_flow",
+      "motor_occupancy",
+      "motor_occupancy_lag_1",
+      "motor_occupancy_lag_2",
+      "motor_occupancy_lag_3",
+      "motor_in_lag_1",
+      "motor_in_lag_2",
+      "motor_in_lag_3",
+      "motor_out_lag_1",
+      "motor_out_lag_2",
+      "motor_out_lag_3",
+      "motor_in_roll15",
+      "motor_out_roll15",
+      "motor_net_roll15"
+    ],
+    "car": [
+      "hour",
+      "minute",
+      "minute_of_day",
+      "day_of_week",
+      "is_weekday",
+      "car_in",
+      "car_out",
+      "car_net_flow",
+      "car_occupancy",
+      "car_occupancy_lag_1",
+      "car_occupancy_lag_2",
+      "car_occupancy_lag_3",
+      "car_in_lag_1",
+      "car_in_lag_2",
+      "car_in_lag_3",
+      "car_out_lag_1",
+      "car_out_lag_2",
+      "car_out_lag_3",
+      "car_in_roll15",
+      "car_out_roll15",
+      "car_net_roll15"
+    ]
+  },
+  "best_rf_hyperparameters": {
+    "motor": {
+      "max_depth": null,
+      "max_features": "sqrt",
+      "min_samples_leaf": 3,
+      "n_estimators": 200
+    },
+    "car": {
+      "max_depth": 10,
+      "max_features": "sqrt",
+      "min_samples_leaf": 3,
+      "n_estimators": 100
+    }
+  },
+  "test_period": {
+    "start": "2026-09-23 06:00:00",
+    "end": "2026-10-28 21:55:00",
+    "rows": 6912
+  },
+  "evaluation_rf_t10_overall": {
+    "motor": {
+      "mae": 9.4078,
+      "rmse": 14.5874,
+      "r2": 0.99973,
+      "mape_gt0_pct": 4.64,
+      "mae_pct_cap": 0.314
+    },
+    "car": {
+      "mae": 0.2498,
+      "rmse": 0.558,
+      "r2": 0.98983,
+      "mape_gt0_pct": 10.4,
+      "mae_pct_cap": 0.5
+    }
+  },
+  "status_classification_t10": [
+    {
+      "kendaraan": "motor",
+      "status_accuracy_pct": 99.59,
+      "f1_weighted": 0.9959,
+      "false_safe_rate_pct": 0.0
+    },
+    {
+      "kendaraan": "car",
+      "status_accuracy_pct": 99.93,
+      "f1_weighted": 0.9992,
+      "false_safe_rate_pct": 0.0
+    }
+  ],
+  "model_files": {
+    "motor": {
+      "t+10": "rf_motor_t10.joblib",
+      "t+15": "rf_motor_t15.joblib",
+      "t+30": "rf_motor_t30.joblib"
+    },
+    "car": {
+      "t+10": "rf_car_t10.joblib",
+      "t+15": "rf_car_t15.joblib",
+      "t+30": "rf_car_t30.joblib"
+    }
+  }
+}

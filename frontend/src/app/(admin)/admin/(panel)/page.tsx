@@ -23,8 +23,14 @@ export default function AdminOverviewPage() {
       {summaryQuery.data && monitoringQuery.data ? (
         <>
           <div className="grid gap-4 md:grid-cols-2">
-            <OccupancyCard data={summaryQuery.data.vehicles.motor} />
-            <OccupancyCard data={summaryQuery.data.vehicles.mobil} />
+            <OccupancyCard
+              data={summaryQuery.data.vehicles.motor}
+              showOccupiedDetail
+            />
+            <OccupancyCard
+              data={summaryQuery.data.vehicles.mobil}
+              showOccupiedDetail
+            />
           </div>
           <CalibrationForm
             summary={summaryQuery.data}

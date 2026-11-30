@@ -1,0 +1,3 @@
+train_drop_overflow_days,cv_mae_all_days,cv_rmse_all_days,cv_mae_normal_days,cv_rmse_normal_days
+False,0.2797,0.6682,0.2638,0.5567
+True,0.2899,0.6861,0.2643,0.556

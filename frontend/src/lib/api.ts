@@ -13,11 +13,13 @@ import {
 } from "./mock-simulator";
 import type {
   AdminMonitoringResponse,
+  ArrivalForecastResponse,
   DashboardSummaryResponse,
   DashboardTrendsResponse,
   ParkingPatternsResponse,
   ShiftReportRow,
   SimulationScenario,
+  TrendGranularity,
   VehicleType,
 } from "./types";
 
@@ -37,7 +39,20 @@ async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
   });
 
   if (!response.ok) {
-    throw new Error(`Permintaan API gagal (${response.status})`);
+    let message = `Permintaan API gagal (${response.status})`;
+    try {
+      const errBody = (await response.json()) as { detail?: string };
+      if (errBody?.detail) {
+        message = errBody.detail;
+      }
+    } catch {
+      // ignore non-json error body
+    }
+    if (response.status === 401 && path !== "/auth/login" && typeof window !== "undefined") {
+      window.localStorage.removeItem("parkinsight_admin_token");
+      window.dispatchEvent(new Event("parkinsight-auth-change"));
+    }
+    throw new Error(message);
   }
   return (await response.json()) as T;
 }
@@ -51,12 +66,32 @@ export async function getDashboardSummary(): Promise<DashboardSummaryResponse> {
 
 export async function getDashboardTrends(
   date?: string,
+  granularity: TrendGranularity = "hour",
 ): Promise<DashboardTrendsResponse> {
   if (USE_MOCK_DATA) {
     return getSimulatedTrends(date);
   }
-  const query = date ? `?date=${encodeURIComponent(date)}` : "";
-  return fetchJson<DashboardTrendsResponse>(`/dashboard/trends${query}`);
+  const params = new URLSearchParams();
+  if (date) params.set("date", date);
+  params.set("granularity", granularity);
+  return fetchJson<DashboardTrendsResponse>(
+    `/dashboard/trends?${params.toString()}`,
+  );
+}
+
+export async function getArrivalForecast(
+  vehicleType: VehicleType,
+  day: string,
+  time: string,
+): Promise<ArrivalForecastResponse> {
+  const params = new URLSearchParams({
+    vehicle_type: vehicleType,
+    day,
+    time,
+  });
+  return fetchJson<ArrivalForecastResponse>(
+    `/dashboard/forecast?${params.toString()}`,
+  );
 }
 
 export async function getParkingPatterns(

@@ -1,0 +1,85 @@
+{
+  "stage": "03_transformation",
+  "input_files": [
+    "input/02_occupancy_5min.csv"
+  ],
+  "ops_hours": "06:00-22:00 WIB",
+  "horizons_minutes": [
+    10,
+    15,
+    30
+  ],
+  "motor_features": [
+    "hour",
+    "minute",
+    "minute_of_day",
+    "day_of_week",
+    "is_weekday",
+    "motor_in",
+    "motor_out",
+    "motor_net_flow",
+    "motor_occupancy",
+    "motor_occupancy_lag_1",
+    "motor_occupancy_lag_2",
+    "motor_occupancy_lag_3",
+    "motor_in_lag_1",
+    "motor_in_lag_2",
+    "motor_in_lag_3",
+    "motor_out_lag_1",
+    "motor_out_lag_2",
+    "motor_out_lag_3",
+    "motor_in_roll15",
+    "motor_out_roll15",
+    "motor_net_roll15"
+  ],
+  "car_features": [
+    "hour",
+    "minute",
+    "minute_of_day",
+    "day_of_week",
+    "is_weekday",
+    "car_in",
+    "car_out",
+    "car_net_flow",
+    "car_occupancy",
+    "car_occupancy_lag_1",
+    "car_occupancy_lag_2",
+    "car_occupancy_lag_3",
+    "car_in_lag_1",
+    "car_in_lag_2",
+    "car_in_lag_3",
+    "car_out_lag_1",
+    "car_out_lag_2",
+    "car_out_lag_3",
+    "car_in_roll15",
+    "car_out_roll15",
+    "car_net_roll15"
+  ],
+  "motor_targets_direct": [
+    "motor_occupancy_t+10",
+    "motor_occupancy_t+15",
+    "motor_occupancy_t+30"
+  ],
+  "motor_targets_delta": [
+    "motor_delta_t+10",
+    "motor_delta_t+15",
+    "motor_delta_t+30"
+  ],
+  "car_targets_direct": [
+    "car_occupancy_t+10",
+    "car_occupancy_t+15",
+    "car_occupancy_t+30"
+  ],
+  "car_targets_delta": [
+    "car_delta_t+10",
+    "car_delta_t+15",
+    "car_delta_t+30"
+  ],
+  "counts": {
+    "motor_train": 27648,
+    "motor_test": 6912,
+    "car_train": 27648,
+    "car_test": 6912
+  },
+  "split_cutoff_timestamp": "2026-09-23 06:00:00"
+}
