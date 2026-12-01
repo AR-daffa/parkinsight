@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   BookOpen,
   CalendarClock,
+  Cpu,
   FileSpreadsheet,
   Info,
   LayoutDashboard,
@@ -28,6 +29,7 @@ const PUBLIC_ICONS: Record<string, typeof LayoutDashboard> = {
 
 const ADMIN_ICONS: Record<string, typeof SlidersHorizontal> = {
   "/admin": SlidersHorizontal,
+  "/admin/sensor": Cpu,
   "/admin/monitoring": Activity,
   "/admin/laporan": FileSpreadsheet,
 };

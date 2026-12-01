@@ -253,19 +253,13 @@ export function TrendChart({
   onGranularityChange,
 }: TrendChartProps) {
   const [mobileTab, setMobileTab] = useState<VehicleType>("motor");
-  const activeMeta =
-    GRANULARITY_OPTIONS.find((opt) => opt.value === granularity) ??
-    GRANULARITY_OPTIONS[1];
 
   return (
     <Card>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-base font-bold text-slate-900">
-            Tren Okupansi Parkir
-          </h2>
-          <p className="mt-0.5 text-xs text-slate-500">{activeMeta.subtitle}</p>
-        </div>
+        <h2 className="text-base font-bold text-slate-900">
+          Tren Okupansi Parkir
+        </h2>
 
         <div className="flex flex-wrap items-center gap-2">
           <div

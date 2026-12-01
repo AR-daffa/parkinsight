@@ -26,14 +26,9 @@ export function PredictionPanel({ predictions }: PredictionPanelProps) {
   return (
     <Card>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-base font-bold text-slate-900">
-            Perkiraan Ketersediaan
-          </h2>
-          <p className="mt-0.5 text-xs text-slate-500">
-            Estimasi slot kosong untuk waktu tempuh 10 hingga 30 menit ke depan.
-          </p>
-        </div>
+        <h2 className="text-base font-bold text-slate-900">
+          Perkiraan Ketersediaan
+        </h2>
 
         <div
           className="inline-flex self-start rounded-xl bg-slate-100 p-1 sm:self-auto"

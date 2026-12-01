@@ -94,16 +94,10 @@ export function WeeklyHeatmap({
   return (
     <>
       <Card>
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h2 className="text-base font-bold text-slate-900">
-              Peta Kepadatan Mingguan (06:00 – 22:00 WIB)
-            </h2>
-            <p className="mt-0.5 text-xs text-slate-500">
-              Klik pada kotak jam untuk melihat ringkasan rata-rata slot
-              tersedia dan arus kendaraan.
-            </p>
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-base font-bold text-slate-900">
+            Peta Kepadatan Mingguan (06:00 – 22:00 WIB)
+          </h2>
 
           <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
             <span className="inline-flex items-center gap-1.5">

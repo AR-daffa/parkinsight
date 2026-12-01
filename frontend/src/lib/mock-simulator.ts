@@ -15,6 +15,9 @@ import type {
   LiveEventItem,
   ParkingPatternsResponse,
   PredictionHorizon,
+  SensorsOverviewResponse,
+  SensorDetectionMode,
+  SensorDeviceConfig,
   ShiftReportRow,
   SimulationScenario,
   StatusThresholdConfig,
@@ -719,4 +722,82 @@ export function updateSimulatedConfig(
       },
     },
   });
+}
+
+let mockSensors: SensorDeviceConfig[] = [
+  {
+    deviceId: "esp32-motor-01",
+    displayName: "ESP32 Demo (Sensor A=Masuk, B=Keluar)",
+    vehicleType: "motor",
+    detectionMode: "auto",
+    mobilThresholdMs: 600,
+    gateIn: "Gerbang Masuk (Sensor A)",
+    gateOut: "Gerbang Keluar (Sensor B)",
+    pinIn: 18,
+    pinOut: 19,
+    cooldownMs: 1500,
+    enabled: true,
+    status: "offline",
+    connected: false,
+    lastSeenLabel: "Mode simulasi (non-backend)",
+    lastHeartbeatIso: null,
+    ipAddress: null,
+    rssi: null,
+    todayEvents: 0,
+    updatedAt: new Date().toISOString(),
+  },
+];
+
+export function getSimulatedAdminSensors(): SensorsOverviewResponse {
+  const admin = getSimulatedAdminMonitoring();
+  return {
+    lastUpdatedLabel: `${formatTimeWIB(new Date())} WIB`,
+    summary: {
+      totalConfigured: mockSensors.length,
+      onlineCount: mockSensors.filter((s) => s.connected).length,
+      todayRealEvents: mockSensors.reduce((sum, s) => sum + s.todayEvents, 0),
+    },
+    sensors: mockSensors,
+    recentEvents: admin.recentEvents,
+  };
+}
+
+export function upsertSimulatedSensorConfig(payload: {
+  deviceId: string;
+  displayName: string;
+  vehicleType: VehicleType;
+  detectionMode: SensorDetectionMode;
+  mobilThresholdMs: number;
+  gateIn: string;
+  gateOut: string;
+  pinIn: number;
+  pinOut: number;
+  cooldownMs: number;
+  enabled: boolean;
+}) {
+  const idx = mockSensors.findIndex((s) => s.deviceId === payload.deviceId);
+  const updated: SensorDeviceConfig = {
+    ...(idx >= 0
+      ? mockSensors[idx]
+      : {
+          status: "offline" as const,
+          connected: false,
+          lastSeenLabel: "Belum pernah terhubung",
+          lastHeartbeatIso: null,
+          ipAddress: null,
+          rssi: null,
+          todayEvents: 0,
+        }),
+    ...payload,
+    updatedAt: new Date().toISOString(),
+  };
+  if (idx >= 0) {
+    mockSensors = mockSensors.map((s, i) => (i === idx ? updated : s));
+  } else {
+    mockSensors = [...mockSensors, updated];
+  }
+}
+
+export function removeSimulatedSensorConfig(deviceId: string) {
+  mockSensors = mockSensors.filter((s) => s.deviceId !== deviceId);
 }

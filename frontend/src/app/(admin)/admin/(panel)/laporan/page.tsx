@@ -44,14 +44,9 @@ export default function AdminLaporanPage() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-900">
-            Rekap & Laporan Shift
-          </h1>
-          <p className="mt-0.5 text-xs text-slate-500">
-            Ringkasan arus kendaraan masuk, keluar, dan puncak okupansi harian.
-          </p>
-        </div>
+        <h1 className="text-xl font-bold tracking-tight text-slate-900">
+          Rekap &amp; Laporan Shift
+        </h1>
 
         <div className="flex items-center gap-2">
           <select

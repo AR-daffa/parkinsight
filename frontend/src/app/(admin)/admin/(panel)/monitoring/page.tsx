@@ -10,14 +10,9 @@ export default function AdminMonitoringPage() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-xl font-bold tracking-tight text-slate-900">
-          Monitoring Perangkat
-        </h1>
-        <p className="mt-0.5 text-xs text-slate-500">
-          Status node sensor gerbang, aliran event kendaraan, dan log anomali.
-        </p>
-      </div>
+      <h1 className="text-xl font-bold tracking-tight text-slate-900">
+        Monitoring Perangkat
+      </h1>
 
       {query.data ? (
         <>

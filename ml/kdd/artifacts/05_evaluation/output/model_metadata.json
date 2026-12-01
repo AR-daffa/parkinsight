@@ -1,6 +1,6 @@
 {
   "model_version": "parkinsight-rf-kdd-v1.0",
-  "created_at_utc": "2026-11-27T02:45:48.662887+00:00",
+  "created_at_utc": "2026-12-01T15:42:34.573758+00:00",
   "methodology": "KDD (Data Selection -> Preprocessing -> Transformation -> Data Mining -> Evaluation)",
   "input_files": [
     "input/03_motor_test.csv",
@@ -81,7 +81,7 @@
       "max_depth": 10,
       "max_features": "sqrt",
       "min_samples_leaf": 3,
-      "n_estimators": 100
+      "n_estimators": 200
     }
   },
   "test_period": {
@@ -98,11 +98,11 @@
       "mae_pct_cap": 0.314
     },
     "car": {
-      "mae": 0.2498,
-      "rmse": 0.558,
-      "r2": 0.98983,
-      "mape_gt0_pct": 10.4,
-      "mae_pct_cap": 0.5
+      "mae": 0.7291,
+      "rmse": 1.206,
+      "r2": 0.99581,
+      "mape_gt0_pct": 8.78,
+      "mae_pct_cap": 1.458
     }
   },
   "status_classification_t10": [
@@ -114,8 +114,8 @@
     },
     {
       "kendaraan": "car",
-      "status_accuracy_pct": 99.93,
-      "f1_weighted": 0.9992,
+      "status_accuracy_pct": 95.75,
+      "f1_weighted": 0.9579,
       "false_safe_rate_pct": 0.0
     }
   ],

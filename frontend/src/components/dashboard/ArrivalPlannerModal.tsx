@@ -42,14 +42,14 @@ interface ArrivalPlannerModalProps {
   onClose: () => void;
 }
 
-export function ArrivalPlannerModal({
-  open,
-  onClose,
-}: ArrivalPlannerModalProps) {
+function ArrivalPlannerDialog({ onClose }: { onClose: () => void }) {
+  const [initialBounds] = useState(() => getTimeBoundsWIB());
   const [vehicleType, setVehicleType] = useState<VehicleType>("motor");
-  const [minTime, setMinTime] = useState<string>("06:00");
-  const [isClosedToday, setIsClosedToday] = useState<boolean>(false);
-  const [time, setTime] = useState<string>("08:30");
+  const [minTime, setMinTime] = useState<string>(initialBounds.minTime);
+  const [isClosedToday, setIsClosedToday] = useState<boolean>(
+    initialBounds.isClosedToday,
+  );
+  const [time, setTime] = useState<string>(initialBounds.defaultTime);
   const [validationError, setValidationError] = useState<string | null>(null);
 
   const [submittedQuery, setSubmittedQuery] = useState<{
@@ -61,27 +61,17 @@ export function ArrivalPlannerModal({
     submittedQuery?.vehicleType ?? vehicleType,
     "today",
     submittedQuery?.time ?? time,
-    open && submittedQuery !== null,
+    submittedQuery !== null,
   );
   const data = forecastQuery.data;
 
   useEffect(() => {
-    if (!open) return;
-    const bounds = getTimeBoundsWIB();
-    setMinTime(bounds.minTime);
-    setTime(bounds.defaultTime);
-    setIsClosedToday(bounds.isClosedToday);
-    setValidationError(null);
-    setSubmittedQuery(null);
-
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, onClose]);
-
-  if (!open) return null;
+  }, [onClose]);
 
   const isDirty =
     submittedQuery !== null &&
@@ -104,7 +94,7 @@ export function ArrivalPlannerModal({
 
     if (!time || time < bounds.minTime || time > "21:55") {
       setValidationError(
-        `Jam tiba tidak boleh sudah terlewat. Pilih antara ${bounds.minTime} – 21:55 WIB.`,
+        `Pilih jam antara ${bounds.minTime} – 21:55 WIB.`,
       );
       return;
     }
@@ -124,19 +114,14 @@ export function ArrivalPlannerModal({
         className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-xl sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h2
-              id="arrival-planner-title"
-              className="flex items-center gap-2 text-base font-bold text-slate-900"
-            >
-              <CalendarClock className="h-4 w-4 text-blue-600" />
-              <span>Cek Rencana Kedatangan Hari Ini</span>
-            </h2>
-            <p className="mt-0.5 text-xs text-slate-500">
-              Pilih jenis kendaraan dan jam tiba hari ini, lalu klik tombol cek.
-            </p>
-          </div>
+        <div className="flex items-center justify-between gap-3">
+          <h2
+            id="arrival-planner-title"
+            className="flex items-center gap-2 text-base font-bold text-slate-900"
+          >
+            <CalendarClock className="h-4 w-4 text-blue-600" />
+            <span>Cek Rencana Kedatangan</span>
+          </h2>
 
           <button
             type="button"
@@ -186,7 +171,7 @@ export function ArrivalPlannerModal({
               htmlFor="modal-planner-time"
               className="block text-[11px] font-semibold text-slate-600"
             >
-              Jam Tiba Hari Ini ({minTime} – 21:55 WIB)
+              Jam Tiba ({minTime} – 21:55 WIB)
             </label>
             <input
               id="modal-planner-time"
@@ -222,9 +207,9 @@ export function ArrivalPlannerModal({
             <Search className="h-3.5 w-3.5" />
             <span>
               {forecastQuery.isFetching
-                ? "Menghitung perkiraan..."
+                ? "Menghitung..."
                 : isDirty
-                  ? "Perbarui Perkiraan Slot"
+                  ? "Perbarui Perkiraan"
                   : "Lihat Perkiraan Slot"}
             </span>
           </button>
@@ -238,40 +223,31 @@ export function ArrivalPlannerModal({
             )}
           >
             {data ? (
-              <div className="space-y-2.5">
+              <div className="space-y-2 tabular-nums">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-xs font-semibold text-slate-700">
-                    {data.dayLabel} • Pukul {data.arrivalTimeLabel}
+                    {data.arrivalTimeLabel}
                   </p>
                   <StatusBadge status={data.status} />
                 </div>
 
-                <div className="tabular-nums">
+                <div>
                   <span className="text-2xl font-bold text-slate-900">
                     ~{formatNumberID(data.predictedAvailable)}
                   </span>
                   <span className="ml-1.5 text-xs text-slate-500">
-                    slot diperkirakan tersedia (dari{" "}
-                    {formatNumberID(data.capacity)} kapasitas)
+                    / {formatNumberID(data.capacity)} slot tersedia
                   </span>
                 </div>
 
-                <p className="text-xs leading-relaxed text-slate-700">
-                  {data.advice}
+                <p className="text-[11px] text-slate-500">
+                  Rentang tipikal: {formatNumberID(data.rangeMinAvailable)} –{" "}
+                  {formatNumberID(data.rangeMaxAvailable)} slot
                 </p>
-
-                <div className="flex flex-col gap-0.5 border-t border-slate-200/70 pt-2 text-[11px] text-slate-500">
-                  <span>
-                    Rentang sisa slot tipikal:{" "}
-                    {formatNumberID(data.rangeMinAvailable)} –{" "}
-                    {formatNumberID(data.rangeMaxAvailable)} slot tersedia
-                  </span>
-                  <span>{data.basisLabel}</span>
-                </div>
               </div>
             ) : (
               <p className="text-xs text-slate-500">
-                Menghitung perkiraan ketersediaan slot...
+                Menghitung perkiraan slot...
               </p>
             )}
           </div>
@@ -279,4 +255,12 @@ export function ArrivalPlannerModal({
       </div>
     </div>
   );
+}
+
+export function ArrivalPlannerModal({
+  open,
+  onClose,
+}: ArrivalPlannerModalProps) {
+  if (!open) return null;
+  return <ArrivalPlannerDialog onClose={onClose} />;
 }

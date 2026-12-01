@@ -159,13 +159,51 @@ export interface AnomalyLogItem {
   note: string;
 }
 
+export type SensorDetectionMode = "auto" | "motor" | "mobil";
+
 export interface LiveEventItem {
   id: string;
+  deviceId?: string;
   timestampLabel: string;
   gateName: string;
   vehicleType: VehicleType;
   direction: "IN" | "OUT";
+  count?: number;
+  durationMs?: number | null;
   source: "ESP32" | "SIMULATOR";
+}
+
+export interface SensorDeviceConfig {
+  deviceId: string;
+  displayName: string;
+  vehicleType: VehicleType;
+  detectionMode: SensorDetectionMode;
+  mobilThresholdMs: number;
+  gateIn: string;
+  gateOut: string;
+  pinIn: number;
+  pinOut: number;
+  cooldownMs: number;
+  enabled: boolean;
+  status: "online" | "offline";
+  connected: boolean;
+  lastSeenLabel: string;
+  lastHeartbeatIso: string | null;
+  ipAddress: string | null;
+  rssi: number | null;
+  todayEvents: number;
+  updatedAt: string;
+}
+
+export interface SensorsOverviewResponse {
+  lastUpdatedLabel: string;
+  summary: {
+    totalConfigured: number;
+    onlineCount: number;
+    todayRealEvents: number;
+  };
+  sensors: SensorDeviceConfig[];
+  recentEvents: LiveEventItem[];
 }
 
 export interface AdminMonitoringResponse {

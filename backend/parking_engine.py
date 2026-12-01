@@ -778,3 +778,62 @@ class ParkingEngine:
             reason=reason,
             admin_name=admin_name,
         )
+
+    @staticmethod
+    def _format_heartbeat_status(
+        last_heartbeat_iso: str | None, now_wib: datetime
+    ) -> tuple[bool, str]:
+        if not last_heartbeat_iso:
+            return False, "Belum pernah terhubung"
+        try:
+            hb_dt = datetime.fromisoformat(last_heartbeat_iso)
+            if hb_dt.tzinfo is None:
+                hb_dt = hb_dt.replace(tzinfo=WIB_TZ)
+            diff_sec = max(0, int((now_wib - hb_dt).total_seconds()))
+        except ValueError:
+            return False, "Waktu tidak valid"
+
+        is_online = diff_sec <= 35
+        if diff_sec < 10:
+            return is_online, "Baru saja"
+        if diff_sec < 60:
+            return is_online, f"{diff_sec} detik lalu"
+        if diff_sec < 3600:
+            return is_online, f"{diff_sec // 60} menit lalu"
+        return is_online, f"{diff_sec // 3600} jam lalu"
+
+    def get_public_sensors_overview(self) -> dict[str, Any]:
+        now_wib = self._now_wib()
+        today_str = now_wib.strftime("%Y-%m-%d")
+        configs = self.storage.list_sensor_configs()
+        counts_by_dev = self.storage.get_today_event_counts_by_device(today_str)
+        recent_real_events = self.storage.get_recent_ingested_events(limit=15)
+
+        sensors: list[dict[str, Any]] = []
+        online_count = 0
+        for cfg in configs:
+            is_online, last_seen_label = self._format_heartbeat_status(
+                cfg["lastHeartbeatIso"], now_wib
+            )
+            if is_online:
+                online_count += 1
+            sensors.append(
+                {
+                    **cfg,
+                    "status": "online" if is_online else "offline",
+                    "connected": is_online,
+                    "lastSeenLabel": last_seen_label,
+                    "todayEvents": counts_by_dev.get(cfg["deviceId"], 0),
+                }
+            )
+
+        return {
+            "lastUpdatedLabel": f"{now_wib.strftime('%H:%M:%S')} WIB",
+            "summary": {
+                "totalConfigured": len(sensors),
+                "onlineCount": online_count,
+                "todayRealEvents": sum(counts_by_dev.values()),
+            },
+            "sensors": sensors,
+            "recentEvents": recent_real_events,
+        }

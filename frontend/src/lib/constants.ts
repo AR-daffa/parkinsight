@@ -41,6 +41,7 @@ export const PUBLIC_NAV_ITEMS = [
 
 export const ADMIN_NAV_ITEMS = [
   { href: "/admin", label: "Overview & Kalibrasi" },
+  { href: "/admin/sensor", label: "Sensor & IoT" },
   { href: "/admin/monitoring", label: "Monitoring Perangkat" },
   { href: "/admin/laporan", label: "Rekap & Laporan" },
 ] as const;

@@ -15,15 +15,9 @@ export default function PolaParkirPage() {
   return (
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-slate-900">
-            Pola Parkir Mingguan
-          </h1>
-          <p className="mt-0.5 text-xs text-slate-500">
-            Rata-rata tingkat keterisian parkir per jam berdasarkan data
-            historis.
-          </p>
-        </div>
+        <h1 className="text-xl font-bold tracking-tight text-slate-900">
+          Pola Parkir Mingguan
+        </h1>
 
         <div className="inline-flex self-start rounded-xl border border-slate-200/80 bg-white p-1 sm:self-auto">
           {(["motor", "mobil"] as const).map((type) => (

@@ -2,14 +2,17 @@ import { API_BASE_URL, USE_MOCK_DATA } from "./constants";
 import {
   calibrateSimulatedOccupancy,
   getSimulatedAdminMonitoring,
+  getSimulatedAdminSensors,
   getSimulatedPatterns,
   getSimulatedShiftReports,
   getSimulatedSummary,
   getSimulatedTrends,
+  removeSimulatedSensorConfig,
   setSimulationScenario,
   setSimulatorSpeed,
   toggleSimulatorRunning,
   updateSimulatedConfig,
+  upsertSimulatedSensorConfig,
 } from "./mock-simulator";
 import type {
   AdminMonitoringResponse,
@@ -17,6 +20,9 @@ import type {
   DashboardSummaryResponse,
   DashboardTrendsResponse,
   ParkingPatternsResponse,
+  SensorsOverviewResponse,
+  SensorDetectionMode,
+  SensorDeviceConfig,
   ShiftReportRow,
   SimulationScenario,
   TrendGranularity,
@@ -214,5 +220,61 @@ export async function setSimulatorPlayback(
   await fetchJson(`/admin/simulator/${running ? "start" : "stop"}`, {
     method: "POST",
     body: JSON.stringify({ speed }),
+  });
+}
+
+export async function getAdminSensors(): Promise<SensorsOverviewResponse> {
+  if (USE_MOCK_DATA) {
+    return getSimulatedAdminSensors();
+  }
+  return fetchJson<SensorsOverviewResponse>("/sensors");
+}
+
+export interface SaveSensorPayload {
+  deviceId: string;
+  displayName: string;
+  vehicleType: VehicleType;
+  detectionMode: SensorDetectionMode;
+  mobilThresholdMs: number;
+  gateIn: string;
+  gateOut: string;
+  pinIn: number;
+  pinOut: number;
+  cooldownMs: number;
+  enabled: boolean;
+}
+
+export async function saveSensorSettings(
+  payload: SaveSensorPayload,
+): Promise<SensorDeviceConfig | void> {
+  if (USE_MOCK_DATA) {
+    upsertSimulatedSensorConfig(payload);
+    return;
+  }
+  return fetchJson<SensorDeviceConfig>("/sensors", {
+    method: "POST",
+    body: JSON.stringify({
+      device_id: payload.deviceId,
+      display_name: payload.displayName,
+      vehicle_type: payload.vehicleType,
+      detection_mode: payload.detectionMode,
+      mobil_threshold_ms: payload.mobilThresholdMs,
+      gate_in: payload.gateIn,
+      gate_out: payload.gateOut,
+      pin_in: payload.pinIn,
+      pin_out: payload.pinOut,
+      cooldown_ms: payload.cooldownMs,
+      enabled: payload.enabled,
+    }),
+  });
+}
+
+export async function deleteSensorConfig(deviceId: string): Promise<void> {
+  if (USE_MOCK_DATA) {
+    removeSimulatedSensorConfig(deviceId);
+    return;
+  }
+  await fetchJson(`/sensors/${encodeURIComponent(deviceId)}`, {
+    method: "DELETE",
   });
 }

@@ -13,9 +13,10 @@
   "excluded_motor_gates": [
     "PM1E REKTOR"
   ],
-  "excluded_car_gates": [
-    "PM1D MBL"
-  ],
+  "excluded_car_gates": [],
+  "car_pool_rows_before_sampling": 51342,
+  "car_sampling_frac": 0.28,
+  "car_sampling_random_state": 42,
   "selected_motor_rows": 402336,
   "selected_motor_gates": [
     "PM1A MTR",
@@ -27,11 +28,12 @@
     "PM2C MTR",
     "PM2D MBL"
   ],
-  "selected_car_rows": 3252,
+  "selected_car_rows": 14376,
   "selected_car_gates": [
     "PM1A MTR",
     "PM1B MTR",
     "PM1C MTR",
+    "PM1D MBL",
     "PM1E REKTOR",
     "PM2A MTR",
     "PM2B MTR",

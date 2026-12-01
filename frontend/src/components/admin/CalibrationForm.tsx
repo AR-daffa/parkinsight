@@ -53,9 +53,6 @@ export function CalibrationForm({
         <h2 className="text-base font-bold text-slate-900">
           Kalibrasi Okupansi Manual
         </h2>
-        <p className="mt-1 text-xs text-slate-500">
-          Gunakan saat jumlah kendaraan fisik berbeda dengan hitungan sistem.
-        </p>
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           <div>

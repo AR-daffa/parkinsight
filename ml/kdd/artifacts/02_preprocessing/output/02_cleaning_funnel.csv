@@ -4,8 +4,8 @@ motor,02_hapus_duplikat,402336
 motor,03_timestamp_valid_ge_2020,402333
 motor,04_durasi_positif,402271
 motor,05_durasi_maks_24jam,400423
-mobil,01_input_dari_tahap_1,3252
-mobil,02_hapus_duplikat,3252
-mobil,03_timestamp_valid_ge_2020,3252
-mobil,04_durasi_positif,3249
-mobil,05_durasi_maks_24jam,3144
+mobil,01_input_dari_tahap_1,14376
+mobil,02_hapus_duplikat,14376
+mobil,03_timestamp_valid_ge_2020,14375
+mobil,04_durasi_positif,14374
+mobil,05_durasi_maks_24jam,14128

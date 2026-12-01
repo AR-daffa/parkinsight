@@ -21,7 +21,7 @@ export function LiveStatusBanner({
             Ketersediaan Parkir
           </h1>
           <p className="mt-0.5 text-xs text-slate-500">
-            {summary.recommendation.headline} — {summary.recommendation.detail}
+            {summary.recommendation.headline}
           </p>
         </div>
 

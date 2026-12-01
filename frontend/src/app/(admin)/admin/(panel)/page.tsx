@@ -11,14 +11,9 @@ export default function AdminOverviewPage() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-xl font-bold tracking-tight text-slate-900">
-          Overview & Kalibrasi
-        </h1>
-        <p className="mt-0.5 text-xs text-slate-500">
-          Ringkasan okupansi saat ini dan koreksi jumlah kendaraan terparkir.
-        </p>
-      </div>
+      <h1 className="text-xl font-bold tracking-tight text-slate-900">
+        Overview &amp; Kalibrasi
+      </h1>
 
       {summaryQuery.data && monitoringQuery.data ? (
         <>

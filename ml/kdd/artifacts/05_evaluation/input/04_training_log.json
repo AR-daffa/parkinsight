@@ -21,7 +21,7 @@
       "max_depth": 10,
       "max_features": "sqrt",
       "min_samples_leaf": 3,
-      "n_estimators": 100
+      "n_estimators": 200
     }
   },
   "models": [
@@ -32,7 +32,7 @@
       "horizon_min": 10,
       "target_mode": "delta",
       "train_rows": 27648,
-      "train_seconds": 1.39,
+      "train_seconds": 1.74,
       "size_kb": 28913.3
     },
     {
@@ -42,7 +42,7 @@
       "horizon_min": 10,
       "target_mode": "delta",
       "train_rows": 27648,
-      "train_seconds": 0.06,
+      "train_seconds": 0.05,
       "size_kb": 0.8
     },
     {
@@ -52,7 +52,7 @@
       "horizon_min": 10,
       "target_mode": "delta",
       "train_rows": 27648,
-      "train_seconds": 0.8,
+      "train_seconds": 1.44,
       "size_kb": 145.3
     },
     {
@@ -62,7 +62,7 @@
       "horizon_min": 15,
       "target_mode": "delta",
       "train_rows": 27648,
-      "train_seconds": 1.36,
+      "train_seconds": 1.59,
       "size_kb": 29406.9
     },
     {
@@ -82,7 +82,7 @@
       "horizon_min": 15,
       "target_mode": "delta",
       "train_rows": 27648,
-      "train_seconds": 0.72,
+      "train_seconds": 0.99,
       "size_kb": 146.2
     },
     {
@@ -92,7 +92,7 @@
       "horizon_min": 30,
       "target_mode": "delta",
       "train_rows": 27648,
-      "train_seconds": 1.42,
+      "train_seconds": 1.77,
       "size_kb": 30162.8
     },
     {
@@ -122,8 +122,8 @@
       "horizon_min": 10,
       "target_mode": "delta",
       "train_rows": 27648,
-      "train_seconds": 0.27,
-      "size_kb": 662.7
+      "train_seconds": 0.8,
+      "size_kb": 3908.8
     },
     {
       "file": "lr_car_t10.joblib",
@@ -132,7 +132,7 @@
       "horizon_min": 10,
       "target_mode": "delta",
       "train_rows": 27648,
-      "train_seconds": 0.02,
+      "train_seconds": 0.03,
       "size_kb": 0.8
     },
     {
@@ -142,8 +142,8 @@
       "horizon_min": 10,
       "target_mode": "delta",
       "train_rows": 27648,
-      "train_seconds": 0.5,
-      "size_kb": 138.8
+      "train_seconds": 0.65,
+      "size_kb": 145.3
     },
     {
       "file": "rf_car_t15.joblib",
@@ -152,8 +152,8 @@
       "horizon_min": 15,
       "target_mode": "delta",
       "train_rows": 27648,
-      "train_seconds": 0.27,
-      "size_kb": 746.1
+      "train_seconds": 0.79,
+      "size_kb": 3975.3
     },
     {
       "file": "lr_car_t15.joblib",
@@ -162,7 +162,7 @@
       "horizon_min": 15,
       "target_mode": "delta",
       "train_rows": 27648,
-      "train_seconds": 0.02,
+      "train_seconds": 0.03,
       "size_kb": 0.8
     },
     {
@@ -172,8 +172,8 @@
       "horizon_min": 15,
       "target_mode": "delta",
       "train_rows": 27648,
-      "train_seconds": 0.54,
-      "size_kb": 138.5
+      "train_seconds": 0.68,
+      "size_kb": 143.8
     },
     {
       "file": "rf_car_t30.joblib",
@@ -182,8 +182,8 @@
       "horizon_min": 30,
       "target_mode": "delta",
       "train_rows": 27648,
-      "train_seconds": 0.31,
-      "size_kb": 881.6
+      "train_seconds": 0.83,
+      "size_kb": 4246.4
     },
     {
       "file": "lr_car_t30.joblib",
@@ -192,7 +192,7 @@
       "horizon_min": 30,
       "target_mode": "delta",
       "train_rows": 27648,
-      "train_seconds": 0.02,
+      "train_seconds": 0.03,
       "size_kb": 0.8
     },
     {
@@ -202,8 +202,8 @@
       "horizon_min": 30,
       "target_mode": "delta",
       "train_rows": 27648,
-      "train_seconds": 0.55,
-      "size_kb": 139.3
+      "train_seconds": 1.0,
+      "size_kb": 144.3
     }
   ]
 }

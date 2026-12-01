@@ -13,14 +13,9 @@ const SYSTEM_SPECS = [
 export default function TentangPage() {
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-xl font-bold tracking-tight text-slate-900">
-          Tentang ParkInsight
-        </h1>
-        <p className="mt-0.5 text-xs text-slate-500">
-          Informasi pengembangan sistem pemantauan dan prediksi parkir Triguna.
-        </p>
-      </div>
+      <h1 className="text-xl font-bold tracking-tight text-slate-900">
+        Tentang ParkInsight
+      </h1>
 
       <Card className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-blue-600 shadow-xs">
@@ -36,11 +31,9 @@ export default function TentangPage() {
           <h2 className="text-base font-bold text-slate-900">
             ParkInsight — Smart Parking Monitoring System
           </h2>
-          <p className="mt-1 text-xs leading-relaxed text-slate-600">
-            Dikembangkan sebagai proyek Capstone untuk membantu mahasiswa,
-            dosen, dan tenaga kependidikan memeriksa ketersediaan ruang parkir
-            di area Triguna sebelum tiba di kampus, sekaligus membantu pengelola
-            memantau kepadatan harian secara terpadu.
+          <p className="mt-1 text-xs text-slate-600">
+            Sistem pemantauan dan prediksi ketersediaan ruang parkir area
+            Triguna UIN Jakarta.
           </p>
         </div>
       </Card>
