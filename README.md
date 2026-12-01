@@ -2,8 +2,32 @@
 
 Repository ini terdiri dari:
 - `frontend/` — Next.js App Router + Tailwind CSS + Recharts
-- `backend/` — FastAPI + SQLite + inferensi model Random Forest
+- `backend/` — FastAPI + PostgreSQL (Supabase) / SQLite + inferensi model Random Forest
 - `ml/` — Notebook KDD & artefak model terlatih
+- `iot/` — Firmware ESP32 MicroPython & USB Serial Bridge
+
+## Menjalankan Secara Lokal
+
+### 1. Backend (FastAPI)
+1. Salin `backend/.env.example` menjadi `backend/.env` (isi `DATABASE_URL` jika memakai Supabase PostgreSQL, atau biarkan kosong untuk SQLite lokal otomatis).
+2. Buat virtual environment & install dependensi:
+   ```bash
+   python -m venv .venv
+   pip install -r backend/requirements.txt
+   ```
+3. Jalankan server API (otomatis membuat tabel `users` dan akun admin awal):
+   ```bash
+   uvicorn backend.main:app --reload --port 8000
+   ```
+
+### 2. Frontend (Next.js)
+1. Salin `frontend/.env.example` menjadi `frontend/.env.local`.
+2. Install dependensi & jalankan dev server:
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
 
 ## Panduan Deploy Fullstack Gratis (Demo: Railway Trial + Vercel)
 
